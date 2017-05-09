@@ -114,5 +114,58 @@ The outlet setup is a little annoying but it is not hard to do. First you should
 ![](http://www.circuitbasics.com/wp-content/uploads/2015/10/Build-an-Arduino-Controlled-Power-Outlet-11-1024x768.jpg)
 The other wires will be easy to tell which screws they go to, the green grounding wire will go to the green screw and the white neutral wire will go to the remaining one. Make sure these connections are good and won't come loose!!! it'll be a pain to get them out and fix them once the outlet is screwed into the box and outlet cover is on top of it. 
 ![](http://www.circuitbasics.com/wp-content/uploads/2015/10/Build-an-Arduino-Controlled-Power-Outlet-17-1024x768.jpg)
-This is also what you'll do next, attach the outlet to the outlet box and then screw on the outlet cover. You now have an arduino controlled outlet! 
+This is also what you'll do next, attach the outlet to the outlet box and then screw on the outlet cover. You now have an Arduino controlled outlet! 
 
+The code for controlling the outlet is essentially the exact same as turning an LED on! Just choose which pin you hook the outlet up to on the Arduino and when it gets the right command, write that pin high! it's that simple!
+
+### Temperature sensor and LCD display.
+Wiring up the Temperature sensor is quite easy since there are only three pins on it! Vcc will go to 5V from the arduino, ground to ground and DATA to one of the Arduino Digital pins! For coding, I downloaded the library from [here] (http://playground.arduino.cc/Main/DHT11Lib) and this library has all the functions need to get temperature in Fahrenheit, Celsius, kelvin and if wanted the humidity and dew points! It takes slow readings and measurements though so give it time if it is a little slow. 
+
+The LCD display is a little more complicated to wire up. You'll need a 10K potentiometer and a 220 ohm resistor to get it working also. You'll end up using 6 digital pins along with having three ground connections. It should be as shown below.
+![](https://www.arduino.cc/en/uploads/Tutorial/LCD_Base_bb_Fritz.png)
+The pot is used for changing the brightness of the screen so get that to a point it can be read easily. 
+The button is very simple to wire up. It takes a ground and 5V connection and the 5V connection goes through a resistor to limit how much current it is getting. A digital pin should be connected to the ground side of the button to ensure that when it is pushed and the circuit is completed it sends the signal that it is HIGH, wiring to the opposite will give opposite results, turning it off whenever the button is pushed. The code for combining the LCD, DHT11 and button is shown below.
+
+    #include <LiquidCrystal.h>
+    #include <Adafruit_Sensor.h>
+    #include <DHT.h>
+    #include <DHT_U.h>
+
+    int dht11pin = 7;
+    #define DHTTYPE DHT11   // DHT 11
+    DHT dht(dht11pin,DHTTYPE);
+
+    #define DHT11_PIN 7
+
+    // initialize the library with the numbers of the interface pins
+    LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+    void setup() {
+      // set up the LCD's number of columns and rows:
+      lcd.begin(16, 2);
+      // Print a message to the LCD.
+      //lcd.print("hello, world!");
+      dht.begin();
+    }
+
+    void loop() {
+      lcd.display();
+      lcd.setCursor(0,0); 
+      lcd.print("        ");
+      lcd.print("        ");
+      lcd.setCursor(0,1);
+      int  val = digitalRead(butPin);
+      if(val == LOW){
+       int chk = dht.read(DHT11_PIN);
+      lcd.setCursor(0,0); 
+      lcd.print("Temp: ");
+      int temp = dht.readTemperature();
+      temp = dht.convertCtoF(temp);
+      lcd.print(temp);
+      lcd.print((char)223);
+      lcd.print("F");
+      lcd.setCursor(0,1);
+      }
+    }
+
+You should now have all the individual parts working together!
