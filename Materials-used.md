@@ -26,10 +26,10 @@ These ended up costing about $4 a piece.
 
 * DHT 11 Temperature Sensor:
 This temperature is the low end of the scale for one, but it works. I got it in a kit but it only cost a few dollars to buy separately if you want it. 
-![DHT11 Temperature Sensor](https://arduino-info.wikispaces.com/file/view/Temperature-Humidity-DHT11.jpg/545455696/Temperature-Humidity-DHT11.jpg)
+![DHT11](https://cdn.instructables.com/FZS/628X/I2TG19C1/FZS628XI2TG19C1.MEDIUM.jpg)
 
-* LCD display:
-I use the LCD display to show the temperature reading from the DHT11. With the voice recognition program I am using, I cannot access the serial monitor and needed an alternate way to display it. I got the one I use from a friend but they cost around $5.
+* LCD Display
+Due to the voice recognition program I am using, I cannot use the serial monitor through the arduion and needed an alternate way to display it the temperature. I got the one I use from a friend but they cost around $5.
 ![LCD Display](https://cdn.instructables.com/FNO/8MMV/IJBU0FS4/FNO8MMVIJBU0FS4.MEDIUM.jpg)
 
 * Relays:
@@ -38,7 +38,8 @@ These are used to receive the signal from the Arduino to turn the outlet on and 
 
 
 * 9v Battery pack:
-This was quite annoying, but it used to power the relays in each outlet. The Arduino Uno doesn't supply enough current for all three of the relays through the on board 5V supply so this is used separately from the Arduino. ![9V battery Pack](http://thumbs3.ebaystatic.com/d/l225/m/m5FCgoeqYiuTHKor_O0jm7g.jpg)
+This was quite annoying, but it used to power the relays in each outlet. The Arduino Uno doesn't supply enough current for all three of the relays through the on board 5V supply so this is used separately from the Arduino. 
+![9V battery Pack](http://thumbs3.ebaystatic.com/d/l225/m/m5FCgoeqYiuTHKor_O0jm7g.jpg)
 
 * Miscellaneous wires:
 Whatever wires you got, use them! you're gonna need a good amount.
