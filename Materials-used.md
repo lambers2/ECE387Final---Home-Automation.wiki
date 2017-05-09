@@ -38,7 +38,8 @@ These are used to receive the signal from the Arduino to turn the outlet on and 
 
 
 * 9v Battery pack:
-This was quite annoying, but it used to power the relays in each outlet. The Arduino Uno doesn't supply enough current for all three of the relays through the on board 5V supply so this is used separately from the Arduino. 
+This was quite annoying, but it used to power the relays in each outlet. The Arduino Uno doesn't supply enough current for all three of the relays through the on board 5V supply so this is used separately from the Arduino.
+ 
 ![9V battery Pack](http://thumbs3.ebaystatic.com/d/l225/m/m5FCgoeqYiuTHKor_O0jm7g.jpg)
 
 * Miscellaneous wires:
@@ -56,4 +57,5 @@ The standard environment for programming the Arduino boards. It has some handy l
 
 * BitSophia's BitVoicer:
 This is the voice recognition program, it is extremely nice and easy to use and understand. It also works quite well and for a cheap price. When going to their website, they have two options. I only used BitVoicer, not bitVoicer Server since it was cheaper BUT if you want multiple modules connected wirelessy, get bitVoicer server, that allows the commands to be sent through multiple devices. 
+
 ![bitSophia logo](http://www.bitsophia.com/Images/BitSophiaLogo.png)
