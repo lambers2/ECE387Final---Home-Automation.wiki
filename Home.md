@@ -1,0 +1,3 @@
+Welcome to the ECE387Final---Home-Automation wiki!
+
+This is the final project that I completed for ECE 387, Embedded Systems design at Miami University for the spring of the 2016-2017 academic year. This project involves the use of voice control to turn outlets on and off at will instead of using remotes or swtiches to power on and off appliances. I have also included a temperature sensor to read temperature when wanted by the push of a button. 
