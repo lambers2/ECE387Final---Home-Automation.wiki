@@ -25,6 +25,6 @@ There was a good amount of materials used but not all is necessary and can be do
 
 ## Software USED:
 
-*Arduino IDE:
+* Arduino IDE:
 
-*BitSophia's BitVoicer:
+* BitSophia's BitVoicer:
